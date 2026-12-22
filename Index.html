@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зарубіжна література 11 клас: Найцікавіші теми та твори</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (для заголовків у стилі класичного кіно) та Inter (для читабельного тексту) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome для стильних іконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        noir: {
+                            950: '#070709',
+                            900: '#0d0d12',
+                            800: '#16161f',
+                            700: '#232330',
+                        },
+                        amberGold: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            glow: 'rgba(245, 158, 11, 0.25)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базові налаштування та приховування смуг прокрутки */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #070709;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Кінематографічне зерно на фоні */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Канвас для анімованих золотих пилинок */
+        #dustCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Стилі слайдів */
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.03) translateY(18px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.75s;
+            z-index: 10;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            z-index: 20;
+        }
+
+        /* Ефект поступової появи елементів всередині активного слайда */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .slide.active .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide.active .delay-1 { transition-delay: 0.12s; }
+        .slide.active .delay-2 { transition-delay: 0.24s; }
+        .slide.active .delay-3 { transition-delay: 0.36s; }
+        .slide.active .delay-4 { transition-delay: 0.48s; }
+
+        /* Ефект легкого масштабування картинки (Ken Burns) */
+        .slide-bg-img {
+            transition: transform 8s ease-out;
+            transform: scale(1);
+        }
+        .slide.active .slide-bg-img {
+            transform: scale(1.08);
+        }
+
+        /* Скляна картка у стилі нуар */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(22, 22, 31, 0.82) 0%, rgba(13, 13, 18, 0.92) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 158, 11, 0.18);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75),
+                        0 0 40px -15px rgba(245, 158, 11, 0.15);
+        }
+
+        /* Золотий градієнт для тексту */
+        .gold-text {
+            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Анімоване світіння кнопки */
+        .btn-gold {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #070709;
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.35);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(245, 158, 11, 0.55);
+            filter: brightness(1.08);
+        }
+
+        /* Скролбар для мобільних екранів, якщо тексту багато */
+        .slide::-webkit-scrollbar {
+            width: 4px;
+        }
+        .slide::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .slide::-webkit-scrollbar-thumb {
+            background: rgba(245, 158, 11, 0.3);
+            border-radius: 9999px;
+        }
+
+        /* Випадаюче меню змісту */
+        .toc-drawer {
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .toc-drawer.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-noir-950 text-gray-100 select-none">
+
+    <!-- Декоративне зерно плівки -->
+    <div class="film-grain"></div>
+
+    <!-- Канвас для анімованих частинок -->
+    <canvas id="dustCanvas"></canvas>
+
+    <!-- Верхня панель навігації (фіксована) -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-8 py-4 flex items-center justify-between pointer-events-none">
+        <!-- Лічильник слайдів / Лого -->
+        <div class="pointer-events-auto flex items-center gap-3 bg-noir-900/75 backdrop-blur-md border border-amberGold-500/20 rounded-full px-4 py-2 shadow-lg">
+            <i class="fa-solid fa-book-open-reader text-amberGold-400 text-sm"></i>
+            <span id="slideCounter" class="text-xs sm:text-sm font-semibold tracking-wider text-gray-200">01 / 09</span>
+        </div>
+
+        <!-- Праві кнопки керування: Зміст та Повноекранний режим -->
+        <div class="pointer-events-auto flex items-center gap-2 sm:gap-3">
+            <button id="fullscreenBtn" title="Повноекранний режим (F)"
+                class="flex items-center gap-2 bg-noir-900/75 hover:bg-noir-800 backdrop-blur-md border border-amberGold-500/20 hover:border-amberGold-400/50 text-gray-200 hover:text-amberGold-300 rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium transition shadow-lg">
+                <i id="fullscreenIcon" class="fa-solid fa-expand"></i>
+                <span class="hidden sm:inline">На весь екран</span>
+            </button>
+
+            <button id="tocToggleBtn" title="Відкрити зміст"
+                class="flex items-center gap-2 bg-noir-900/75 hover:bg-noir-800 backdrop-blur-md border border-amberGold-500/20 hover:border-amberGold-400/50 text-gray-200 hover:text-amberGold-300 rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium transition shadow-lg">
+                <i class="fa-solid fa-list-ul"></i>
+                <span class="hidden sm:inline">Зміст</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Випадаюче меню змісту (Drawer) -->
+    <div id="tocOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="tocDrawer" class="toc-drawer fixed top-0 right-0 bottom-0 w-full max-w-xs sm:max-w-sm bg-noir-900/95 backdrop-blur-xl border-l border-amberGold-500/25 z-50 p-6 flex flex-col shadow-2xl">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+            <div>
+                <h2 class="font-serif text-xl font-bold text-amberGold-400">Зміст презентації</h2>
+                <p class="text-xs text-gray-400 mt-0.5">Оберіть слайд для швидкого переходу</p>
+            </div>
+            <button id="tocCloseBtn" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-300 hover:text-white transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <nav id="tocList" class="mt-4 flex-1 overflow-y-auto space-y-2 pr-1">
+            <!-- Генерується динамічно через JS -->
+        </nav>
+        <div class="pt-4 border-t border-white/10 text-xs text-gray-500 flex items-center justify-between">
+            <span>Керування: ← → або Space</span>
+            <span class="text-amberGold-400/80">11-Б клас</span>
+        </div>
+    </aside>
+
+    <!-- Головний контейнер зі слайдами -->
+    <main id="slidesContainer" class="relative w-full h-full">
+
+        <!-- ================= СЛАЙД 1: ТИТУЛЬНИЙ ================= -->
+        <section class="slide active" data-title="Титульний слайд">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1920&q=80"
+                     onerror="this.src='https://placehold.co/1920x1080/0d0d12/f59e0b?text=Library+Noir'"
+                     alt="Атмосферна бібліотека"
+                     class="slide-bg-img w-full h-full object-cover opacity-35">
+                <div class="absolute inset-0 bg-gradient-to-t from-noir-950 via-noir-950/75 to-noir-950/85"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.12)_0%,transparent_65%)]"></div>
+            </div>
+
+            <div class="relative z-10 max-w-4xl mx-auto px-6 sm:px-10 text-center py-20">
+                <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberGold-500/10 border border-amberGold-400/30 text-amberGold-300 text-xs sm:text-sm font-medium tracking-widest uppercase mb-6">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>Інтерактивна презентація</span>
+                </div>
+
+                <h1 class="reveal delay-1 font-serif text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight mb-6">
+                    Зарубіжна література <span class="gold-text block sm:inline">11 клас</span>
+                    <span class="block text-2xl sm:text-4xl lg:text-5xl font-semibold text-gray-200 mt-3 italic">Найцікавіші теми та твори</span>
+                </h1>
+
+                <p class="reveal delay-2 text-base sm:text-lg lg:text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8 font-light">
+                    Подорож крізь антиутопії, психологічний тиск, сюрреалізм, абсурд та філософію — твори, які допомагають краще зрозуміти сучасний світ.
+                </p>
+
+                <!-- Блок автора -->
+                <div class="reveal delay-3 inline-block glass-card rounded-2xl px-6 py-4 mb-10 text-left sm:text-center border border-amberGold-400/25">
+                    <p class="text-xs uppercase tracking-widest text-amberGold-400 font-semibold mb-1">Підготував</p>
+                    <p class="text-base sm:text-lg font-bold text-white">Бондарчук Леонтій Володимирович</p>
+                    <p class="text-sm text-gray-300">учень 11-Б класу Дубенського ліцею №7</p>
+                </div>
+
+                <div class="reveal delay-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="nextSlide()" class="btn-gold rounded-full px-8 py-3.5 text-sm sm:text-base font-bold flex items-center gap-3 cursor-pointer">
+                        <span>Почати презентацію</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= СЛАЙД 2: ҐЕТЕ «ФАУСТ» ================= -->
+        <section class="slide" data-title="Ґете — «Фауст»">
+            <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 py-20 lg:py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Зображення -->
+                    <div class="reveal lg:col-span-5 relative group">
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-amberGold-600/30 to-transparent rounded-3xl blur-xl opacity-60"></div>
+                        <div class="relative overflow-hidden rounded-2xl border border-amberGold-500/25 shadow-2xl aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5]">
+                            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80"
+                                 onerror="this.src='https://placehold.co/800x1000/16161f/f59e0b?text=Faust'"
+                                 alt="Містична ніч і пошук істини"
+                                 class="slide-bg-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-noir-950/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <span class="text-xs uppercase tracking-widest text-amberGold-300 font-semibold">Трагедія • 1808</span>
+                                <p class="font-serif text-xl font-bold text-white">«Фауст»</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Контент -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="reveal delay-1 inline-flex items-center gap-2 text-amberGold-400 text-xs sm:text-sm font-semibold uppercase tracking-widest">
+                            <span>Тема 01</span>
+                            <span class="w-8 h-[1px] bg-amberGold-400/50"></span>
+                            <span>Йоганн Вольфганг Ґете</span>
+                        </div>
+
+                        <h2 class="reveal delay-1 font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
+                            Угода з дияволом і <span class="gold-text">пошук сенсу</span>
+                        </h2>
+
+                        <p class="reveal delay-2 text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed">
+                            Вчений Фауст знає все, але відчуває внутрішню порожнечу. Він укладає парі з дияволом <strong>Мефістофелем</strong>: якщо знайдеться мить абсолютного щастя, яку захочеться зупинити — душа належатиме злу.
+                        </p>
+
+                        <div class="reveal delay-3 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="glass-card rounded-xl p-4">
+                                <i class="fa-solid fa-fire-flame-curved text-amberGold-400 mb-2"></i>
+                                <h3 class="font-semibold text-white text-sm mb-1">Харизматичний антагоніст</h3>
+                                <p class="text-xs text-gray-400 leading-relaxed">Мефістофель — не примітивне зло, а іронічний цинік і скептик, який штовхає героя до дій.</p>
+                            </div>
+                            <div class="glass-card rounded-xl p-4">
+                                <i class="fa-solid fa-hourglass-half text-amberGold-400 mb-2"></i>
+                                <h3 class="font-semibold text-white text-sm mb-1">Ціна амбіцій</h3>
+                                <p class="text-xs text-gray-400 leading-relaxed">Вічне питання: на що людина готова піти заради знань, влади та моменту істинного щастя?</p>
+                            </div>
+                        </div>
+
+                        <blockquote class="reveal delay-4 border-l-2 border-amberGold-400 pl-4 py-1 italic text-amberGold-200/90 font-serif text-base sm:text-lg">
+                            «Я — тої сили часть, що робить лиш добро, бажаючи лиш злого».
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= СЛАЙД 3: ОРВЕЛЛ «1984» ================= -->
+        <section class="slide" data-title="Орвелл — «1984»">
+            <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 py-20 lg:py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Контент зліва на десктопі -->
+                    <div class="lg:col-span-7 space-y-5 order-2 lg:order-1">
+                        <div class="reveal delay-1 inline-flex items-center gap-2 text-amberGold-400 text-xs sm:text-sm font-semibold uppercase tracking-widest">
+                            <span>Тема 02</span>
+                            <span class="w-8 h-[1px] bg-amberGold-400/50"></span>
+                            <span>Джордж Орвелл</span>
+                        </div>
+
+                        <h2 class="reveal delay-1 font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
+                            Антиутопія та <span class="gold-text">контроль над свідомістю</span>
+                        </h2>
+
+                        <p class="reveal delay-2 text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed">
+                            Роман-попередження про тоталітарну державу Океанію, де влада контролює не лише вчинки громадян, а й саму правду, минуле та навіть думки людей.
+                        </p>
+
+                        <div class="reveal delay-3 flex flex-wrap gap-2.5 pt-1">
+                            <span class="px-3.5 py-1.5 rounded-full bg-amberGold-500/15 border border-amberGold-400/30 text-amberGold-200 text-xs font-medium">
+                                <i class="fa-solid fa-eye mr-1.5"></i>Великий Брат
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-amberGold-500/15 border border-amberGold-400/30 text-amberGold-200 text-xs font-medium">
+                                <i class="fa-solid fa-brain mr-1.5"></i>Поліція думок
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-amberGold-500/15 border border-amberGold-400/30 text-amberGold-200 text-xs font-medium">
+                                <i class="fa-solid fa-clone mr-1.5"></i>Подвійне мислення
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-amberGold-500/15 border border-amberGold-400/30 text-amberGold-200 text-xs font-medium">
+                                <i class="fa-solid fa-comment-slash mr-1.5"></i>Новомова
+                            </span>
+                        </div>
+
+                        <div class="reveal delay-4 glass-card rounded-xl p-4 sm:p-5 border-l-4 border-l-amberGold-500">
+                            <p class="font-serif italic text-base sm:text-lg text-white leading-relaxed">
+                                «Хто керує минулим — той керує майбутнім; хто керує сьогоденням — той керує минулим».
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Зображення -->
+                    <div class="reveal lg:col-span-5 relative order-1 lg:order-2">
+                        <div class="absolute -inset-2 bg-gradient-to-bl from-amberGold-600/25 to-transparent rounded-3xl blur-xl opacity-60"></div>
+                        <div class="relative overflow-hidden rounded-2xl border border-amberGold-500/25 shadow-2xl aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5]">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80"
+                                 onerror="this.src='https://placehold.co/800x1000/16161f/f59e0b?text=1984'"
+                                 alt="Бруталістична архітектура тоталітаризму"
+                                 class="slide-bg-img w-full h-full object-cover grayscale contrast-125">
+                            <div class="absolute inset-0 bg-gradient-to-t from-noir-950/95 via-noir-950/20 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <span class="text-xs uppercase tracking-widest text-amberGold-300 font-semibold">Роман-антиутопія • 1949</span>
+                                <p class="font-serif text-2xl font-bold text-white">«1984»</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= СЛАЙД 4: БРЕДБЕРІ «451° ЗА ФАРЕНГЕЙТОМ» ================= -->
+        <section class="slide" data-title="Бредбері — «451° за Фаренгейтом»">
+            <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 py-20 lg:py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="reveal lg:col-span-5 relative">
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-orange-600/30 to-amberGold-500/10 rounded-3xl blur-xl opacity-70"></div>
+                        <div class="relative overflow-hidden rounded-2xl border border-amberGold-500/25 shadow-2xl aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5]">
+                            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1000&q=80"
+                                 onerror="this.src='https://placehold.co/800x1000/16161f/f59e0b?text=451+Fahrenheit'"
+                                 alt="Книги в теплому світлі"
+                                 class="slide-bg-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-noir-950/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <span class="text-xs uppercase tracking-widest text-amberGold-300 font-semibold">Наукова фантастика • 1953</span>
+                                <p class="font-serif text-xl font-bold text-white">«451° за Фаренгейтом»</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="reveal delay-1 inline-flex items-center gap-2 text-amberGold-400 text-xs sm:text-sm font-semibold uppercase tracking-widest">
+                            <span>Тема 03</span>
+                            <span class="w-8 h-[1px] bg-amberGold-400/50"></span>
+                            <span>Рей Бредбері</span>
+                        </div>
+
+                        <h2 class="reveal delay-1 font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
+                            Книжки проти <span class="gold-text">кліпового мислення</span>
+                        </h2>
+
+                        <p class="reveal delay-2 text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed">
+                            Світ майбутнього, де пожежники не гасять вогонь, а <strong>спалюють книжки</strong> (температура займання паперу — 451°F). Люди тікають від реальності у гігантські екрани-стіни та бездумні розваги.
+                        </p>
+
+                        <div class="reveal delay-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="glass-card rounded-xl p-4">
+                                <i class="fa-solid fa-fire text-amberGold-400 mb-2"></i>
+                                <h3 class="font-semibold text-white text-sm mb-1">Чому бояться книг?</h3>
+                                <p class="text-xs text-gray-400">Бо книжки змушують думати, порівнювати й ставити незручні запитання, що робить людину незручною для системи.</p>
+                            </div>
+                            <div class="glass-card rounded-xl p-4">
+                                <i class="fa-solid fa-tv text-amberGold-400 mb-2"></i>
+                                <h3 class="font-semibold text-white text-sm mb-1">Пророцтво XXI століття</h3>
+                                <p class="text-xs text-gray-400">Навушники-«мушлі» й «інтерактивні стіни» вражаюче схожі на наші сучасні соцмережі та нескінченний скролінг.</p>
+                            </div>
+                        </div>
+
+                        <blockquote class="reveal delay-4 border-l-2 border-amberGold-400 pl-4 py-1 italic text-amberGold-200/90 font-serif text-base sm:text-lg">
+                            «Є злочини гірші, ніж спалювати книжки. Наприклад — не читати їх».
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= СЛАЙД 5: КАФКА «ПЕРЕВТІЛЕННЯ» ================= -->
+        <section class="slide" data-title="Кафка — «Перевтілення»">
+            <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 py-20 lg:py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5 order-2 lg:order-1">
+                        <div class="reveal delay-1 inline-flex items-center gap-2 text-amberGold-400 text-xs sm:text-sm font-semibold uppercase tracking-widest">
+                            <span>Тема 04</span>
+                            <span class="w-8 h-[1px] bg-amberGold-400/50"></span>
+                            <span>Франц Кафка</span>
+                        </div>
+
+                        <h2 class="reveal delay-1 font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
+                            Абсурд і <span class="gold-text">відчуження людини</span>
+                        </h2>
+
+                        <p class="reveal delay-2 text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed">
+                            Одного ранку комівояжер <strong>Ґреґор Замза</strong> прокидається і виявляє, що перетворився на гігантську комаху. Та найбільший жах твору — не сама метаморфоза, а реакція його власної родини.
+                        </p>
+
+                        <ul class="reveal delay-3 space-y-2.5 text-sm sm:text-base text-gray-300">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-dot text-amberGold-400 mt-1 text-xs"></i>
+                                <span>Поки Ґреґор утримував сім'ю — його «любили», щойно втратив користь — став тягарем.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-dot text-amberGold-400 mt-1 text-xs"></i>
+                                <span>Символ «маленької людини», яку знеособлює рутина, робота й байдужість близьких.</span>
+                            </li>
+                        </ul>
+
+                        <blockquote class="reveal delay-4 border-l-2 border-amberGold-400 pl-4 py-1 italic text-amberGold-200/90 font-serif text-base sm:text-lg">
+                            Твір змушує замислитися: чи цінують людину саму по собі, чи лише за те, що вона дає?
+                        </blockquote>
+                    </div>
+
+                    <div class="reveal lg:col-span-5 relative order-1 lg:order-2">
+                        <div class="absolute -inset-2 bg-gradient-to-bl from-amberGold-600/20 to-transparent rounded-3xl blur-xl opacity-60"></div>
+                        <div class="relative overflow-hidden rounded-2xl border border-amberGold-500/25 shadow-2xl aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5]">
+                            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80"
+                                 onerror="this.src='https://placehold.co/800x1000/16161f/f59e0b?text=Kafka'"
+                                 alt="Атмосфера абсурду і самотності"
+                                 class="slide-bg-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-noir-950/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <span class="text-xs uppercase tracking-widest text-amberGold-300 font-semibold">Новела • 1915</span>
+                                <p class="font-serif text-xl font-bold text-white">«Перевтілення»</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= СЛАЙД 6: БРЕХТ «МАТІНКА КУРАЖ» ================= -->
+        <section class="slide" data-title="Брехт — «Матінка Кураж»">
+            <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 py-20 lg:py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="reveal lg:col-span-5 relative">
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-amberGold-600/25 to-transparent rounded-3xl blur-xl opacity-60"></div>
+                        <div class="relative overflow-hidden rounded-2xl border border-amberGold-500/25 shadow-2xl aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5]">
+                            <img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=1000&q=80"
+                                 onerror="this.src='https://placehold.co/800x1000/16161f/f59e0b?text=Epic+Theatre'"
+                                 alt="Театральна сцена у стилі нуар"
+                                 class="slide-bg-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-noir-950/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <span class="text-xs uppercase tracking-widest text-amberGold-300 font-semibold">Драма • 1939</span>
+                                <p class="font-serif text-xl font-bold text-white">«Матінка Кураж та її діти»</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="reveal delay-1 inline-flex items-center gap-2 text-amberGold-400 text-xs sm:text-sm font-semibold uppercase tracking-widest">
+                            <span>Тема 05</span>
+                            <span class="w-8 h-[1px] bg-amberGold-400/50"></span>
+                            <span>Бертольт Брехт</span>
+                        </div>
+
+                        <h2 class="reveal delay-1 font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
+                            Війна як <span class="gold-text">бізнес та ілюзія</span>
+                        </h2>
+
+                        <p class="reveal delay-2 text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed">
+                            Головна героїня Анна Фірлінг заробляє на війні, продаючи солдатам товари зі свого фургона. Вона впевнена, що перехитрить систему, але війна поступово забирає в неї всіх трьох дітей.
+                        </p>
+
+                        <div class="reveal delay-3 glass-card rounded-xl p-5 space-y-2">
+                            <div class="flex items-center gap-2 text-amberGold-400 font-semibold text-sm">
+                                <i class="fa-solid fa-masks-theater"></i>
+                                <span>Що таке «Епічний театр» Брехта?</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                                Автор свідомо використовує «ефект очуження» (зонги, звернення до залу, таблички з текстом), щоб глядач не просто співчував емоційно, а <strong>критично мислив і робив власні висновки</strong>.
+                            </p>
+                        </div>
+
+                        <blockquote class="reveal delay-4 border-l-2 border-amberGold-400 pl-4 py-1 italic text-amberGold-200/90 font-serif text-base sm:text-lg">
+                            «Щоб жити з війни, треба їй чимось платити».
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= СЛАЙД 7: МАРЦЕС ТА ПАВИЧ ================= -->
+        <section class="slide" data-title="Маркес і Павич — Магічний реалізм">
+            <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 py-20 lg:py-12">
+                <div class="text-center max-w-3xl mx-auto mb-8">
+                    <div class="reveal inline-flex items-center gap-2 text-amberGold-400 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-3">
+                        <span>Тема 06</span>
+                        <span class="w-8 h-[1px] bg-amberGold-400/50"></span>
+                        <span>Експерименти XX століття</span>
+                    </div>
+                    <h2 class="reveal delay-1 font-serif text-3xl sm:text-5xl font-bold text-white">
+                        Магічний реалізм і <span class="gold-text">постмодернізм</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Картка Маркес -->
+                    <div class="reveal delay-2 glass-card rounded-2xl overflow-hidden flex flex-col">
+                        <div class="relative h-48 sm:h-52 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=900&q=80"
+                                 onerror="this.src='https://placehold.co/800x450/16161f/f59e0b?text=Marquez'"
+                                 alt="Сюрреалістичне небо і крила"
+                                 class="slide-bg-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-noir-900 via-noir-900/30 to-transparent"></div>
+                            <span class="absolute bottom-3 left-4 text-xs uppercase tracking-widest text-amberGold-300 font-semibold">Ґабріель Ґарсія Маркес</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-3">
+                            <div>
+                                <h3 class="font-serif text-2xl font-bold text-white mb-2">«Стариган із крилами»</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed">
+                                    На задньому дворі звичайного села падає справжній ангел. Замість дива й молитви люди садять його в курник і продають квитки, доки не з’являється нова «цікавинка» — дівчина-павук.
+                                </p>
+                            </div>
+                            <p class="text-xs text-amberGold-400/90 font-medium pt-2 border-t border-white/10">
+                                <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Фішка: диво сприймається як буденність.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Картка Павич -->
+                    <div class="reveal delay-3 glass-card rounded-2xl overflow-hidden flex flex-col">
+                        <div class="relative h-48 sm:h-52 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=900&q=80"
+                                 onerror="this.src='https://placehold.co/800x450/16161f/f59e0b?text=Pavic'"
+                                 alt="Старовинні сторінки та лабіринт текстів"
+                                 class="slide-bg-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-noir-900 via-noir-900/30 to-transparent"></div>
+                            <span class="absolute bottom-3 left-4 text-xs uppercase tracking-widest text-amberGold-300 font-semibold">Мілорад Павич</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-3">
+                            <div>
+                                <h3 class="font-serif text-2xl font-bold text-white mb-2">«Скляний равлик» / «Словник хозарів»</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed">
+                                    Література як гра та гіпертекст: книжку можна читати не підряд, а стрибати між фрагментами, самостійно складаючи власний маршрут і фінал історії.
+                                </p>
+                            </div>
+                            <p class="text-xs text-amberGold-400/90 font-medium pt-2 border-t border-white/10">
+                                <i class="fa-solid fa-puzzle-piece mr-1.5"></i>Фішка: читач стає співавтором твору.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= СЛАЙД 8: ЗУЗАК «КРАДІЙКА КНИЖОК» ================= -->
+        <section class="slide" data-title="Зузак — «Крадійка книжок»">
+            <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 py-20 lg:py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="reveal lg:col-span-5 relative">
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-amberGold-600/25 to-transparent rounded-3xl blur-xl opacity-60"></div>
+                        <div class="relative overflow-hidden rounded-2xl border border-amberGold-500/25 shadow-2xl aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5]">
+                            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1000&q=80"
+                                 onerror="this.src='https://placehold.co/800x1000/16161f/f59e0b?text=Book+Thief'"
+                                 alt="Сила слова і книг"
+                                 class="slide-bg-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-noir-950/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <span class="text-xs uppercase tracking-widest text-amberGold-300 font-semibold">Сучасна література • 2005</span>
+                                <p class="font-serif text-xl font-bold text-white">«Крадійка книжок»</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="reveal delay-1 inline-flex items-center gap-2 text-amberGold-400 text-xs sm:text-sm font-semibold uppercase tracking-widest">
+                            <span>Тема 07</span>
+                            <span class="w-8 h-[1px] bg-amberGold-400/50"></span>
+                            <span>Маркус Зузак</span>
+                        </div>
+
+                        <h2 class="reveal delay-1 font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
+                            Історія війни <span class="gold-text">очима Смерті</span>
+                        </h2>
+
+                        <p class="reveal delay-2 text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed">
+                            Німеччина часів Другої світової війни. Дівчинка Лізель знаходить розраду в книжках, рятуючи їх від вогнищ. Незвичність роману в тому, що всю історію розповідає сама <strong>Смерть</strong> — втомлена від людської жорстокості й вражена силою людських слів.
+                        </p>
+
+                        <div class="reveal delay-3 glass-card rounded-xl p-4 sm:p-5 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-amberGold-500/15 border border-amberGold-400/30 flex items-center justify-center shrink-0 text-amberGold-400">
+                                <i class="fa-solid fa-feather-pointed"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-white text-sm sm:text-base">Сила слова</h3>
+                                <p class="text-xs sm:text-sm text-gray-400 mt-1">Слова здатні як розпалювати ненависть, так і рятувати душі в найтемніші часи історії.</p>
+                            </div>
+                        </div>
+
+                        <blockquote class="reveal delay-4 border-l-2 border-amberGold-400 pl-4 py-1 italic text-amberGold-200/90 font-serif text-base sm:text-lg">
+                            «Мене переслідують люди».
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= СЛАЙД 9: ФІНАЛЬНИЙ ================= -->
+        <section class="slide" data-title="Дякую за увагу!">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=1920&q=80"
+                     onerror="this.src='https://placehold.co/1920x1080/0d0d12/f59e0b?text=Thank+You'"
+                     alt="Книга в темряві з теплим світлом"
+                     class="slide-bg-img w-full h-full object-cover opacity-25">
+                <div class="absolute inset-0 bg-gradient-to-t from-noir-950 via-noir-950/85 to-noir-950/90"></div>
+            </div>
+
+            <div class="relative z-10 max-w-3xl mx-auto px-6 text-center py-20">
+                <div class="reveal inline-flex items-center justify-center w-16 h-16 rounded-full bg-amberGold-500/15 border border-amberGold-400/35 text-amberGold-400 text-2xl mb-6 shadow-lg">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+
+                <h2 class="reveal delay-1 font-serif text-4xl sm:text-6xl font-extrabold text-white mb-5">
+                    Дякую за <span class="gold-text">увагу!</span>
+                </h2>
+
+                <p class="reveal delay-2 text-base sm:text-lg text-gray-300 leading-relaxed mb-8 font-light">
+                    Зарубіжна література 11 класу — це не просто шкільна програма, а дзеркало сучасного світу. Антиутопії вчать відрізняти правду від маніпуляцій, абсурд — цінувати людину, а філософські твори — шукати власний сенс життя.
+                </p>
+
+                <div class="reveal delay-3 glass-card rounded-2xl px-6 py-5 mb-8 inline-block border border-amberGold-400/25">
+                    <p class="text-xs uppercase tracking-widest text-amberGold-400 font-semibold mb-1">Презентацію підготував</p>
+                    <p class="text-lg font-bold text-white">Бондарчук Леонтій Володимирович</p>
+                    <p class="text-sm text-gray-300">учень 11-Б класу • Дубенський ліцей №7</p>
+                </div>
+
+                <div class="reveal delay-4 flex flex-wrap items-center justify-center gap-4">
+                    <button onclick="goToSlide(0)" class="btn-gold rounded-full px-7 py-3 text-sm sm:text-base font-bold flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Повернутися на початок</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Нижня панель керування слайдами -->
+    <footer class="fixed bottom-0 left-0 right-0 z-40 px-4 sm:px-8 py-4 flex items-center justify-between pointer-events-none">
+        <!-- Кнопка Назад -->
+        <button id="prevBtn"
+            class="pointer-events-auto flex items-center gap-2 bg-noir-900/80 hover:bg-noir-800 backdrop-blur-md border border-amberGold-500/25 hover:border-amberGold-400/60 text-gray-200 hover:text-amberGold-300 rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium transition shadow-lg disabled:opacity-35 disabled:cursor-not-allowed">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span class="hidden sm:inline">Назад</span>
+        </button>
+
+        <!-- Індикатори прогресу (клікабельні крапки) -->
+        <div id="progressDots" class="pointer-events-auto flex items-center gap-2 bg-noir-900/75 backdrop-blur-md border border-white/10 rounded-full px-3.5 py-2 shadow-lg">
+            <!-- Генеруються через JS -->
+        </div>
+
+        <!-- Кнопка Вперед -->
+        <button id="nextBtn"
+            class="pointer-events-auto flex items-center gap-2 bg-noir-900/80 hover:bg-noir-800 backdrop-blur-md border border-amberGold-500/25 hover:border-amberGold-400/60 text-gray-200 hover:text-amberGold-300 rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium transition shadow-lg disabled:opacity-35 disabled:cursor-not-allowed">
+            <span class="hidden sm:inline">Вперед</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </footer>
+
+    <!-- Тонка смужка прогресу в самому низу екрана -->
+    <div class="fixed bottom-0 left-0 right-0 h-1 bg-white/5 z-50">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-amberGold-600 via-amberGold-400 to-amberGold-300 transition-all duration-500 ease-out" style="width: 11.11%;"></div>
+    </div>
+
+    <script>
+        /* =========================================================
+           ЛОГІКА ПРЕЗЕНТАЦІЇ (СЛАЙДИ, КЛАВІАТУРА, СВАЙПИ, МЕНЮ)
+           ========================================================= */
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('slideCounter');
+        const progressDots = document.getElementById('progressDots');
+        const progressBar = document.getElementById('progressBar');
+
+        // Елементи меню змісту
+        const tocToggleBtn = document.getElementById('tocToggleBtn');
+        const tocCloseBtn = document.getElementById('tocCloseBtn');
+        const tocDrawer = document.getElementById('tocDrawer');
+        const tocOverlay = document.getElementById('tocOverlay');
+        const tocList = document.getElementById('tocList');
+
+        // Елементи Fullscreen
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const fullscreenIcon = document.getElementById('fullscreenIcon');
+
+        // Ініціалізація індикаторів та змісту
+        function initUI() {
+            progressDots.innerHTML = '';
+            tocList.innerHTML = '';
+
+            slides.forEach((slide, index) => {
+                // Крапка прогресу
+                const dot = document.createElement('button');
+                dot.className = 'w-2 h-2 rounded-full transition-all duration-300 cursor-pointer';
+                dot.setAttribute('aria-label', `Слайд ${index + 1}`);
+                dot.addEventListener('click', () => goToSlide(index));
+                progressDots.appendChild(dot);
+
+                // Пункт меню змісту
+                const title = slide.dataset.title || `Слайд ${index + 1}`;
+                const item = document.createElement('button');
+                item.className = 'w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition border border-transparent hover:bg-white/5 hover:border-amberGold-500/20 cursor-pointer';
+                item.innerHTML = `
+                    <span class="text-xs font-bold text-amberGold-400/80 w-6">${String(index + 1).padStart(2, '0')}</span>
+                    <span class="text-sm text-gray-200 font-medium truncate">${title}</span>
+                `;
+                item.addEventListener('click', () => {
+                    goToSlide(index);
+                    closeTOC();
+                });
+                tocList.appendChild(item);
+            });
+
+            updateSlideUI();
+        }
+
+        // Оновлення стану активного слайда
+        function updateSlideUI() {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentIndex);
+                if (i === currentIndex) {
+                    slide.scrollTop = 0; // Повертаємо скрол угору на мобільних
+                }
+            });
+
+            // Лічильник
+            slideCounter.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+
+            // Смужка прогресу
+            const percent = ((currentIndex + 1) / totalSlides) * 100;
+            progressBar.style.width = `${percent}%`;
+
+            // Кнопки Назад/Вперед
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === totalSlides - 1;
+
+            // Крапки
+            const dots = progressDots.querySelectorAll('button');
+            dots.forEach((dot, i) => {
+                if (i === currentIndex) {
+                    dot.className = 'w-6 h-2 rounded-full bg-amberGold-400 shadow-[0_0_10px_rgba(245,158,11,0.7)] transition-all duration-300 cursor-pointer';
+                } else {
+                    dot.className = 'w-2 h-2 rounded-full bg-white/25 hover:bg-amberGold-300/60 transition-all duration-300 cursor-pointer';
+                }
+            });
+
+            // Підсвічування у змісті
+            const tocItems = tocList.querySelectorAll('button');
+            tocItems.forEach((item, i) => {
+                if (i === currentIndex) {
+                    item.classList.add('bg-amberGold-500/15', 'border-amberGold-400/35');
+                } else {
+                    item.classList.remove('bg-amberGold-500/15', 'border-amberGold-400/35');
+                }
+            });
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentIndex = index;
+                updateSlideUI();
+            }
+        }
+
+        function nextSlide() {
+            if (currentIndex < totalSlides - 1) {
+                currentIndex++;
+                updateSlideUI();
+            }
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateSlideUI();
+            }
+        }
+
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+
+        // Керування з клавіатури
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'Escape') {
+                closeTOC();
+            } else if (e.key.toLowerCase() === 'f') {
+                toggleFullscreen();
+            }
+        });
+
+        // Свайпи для мобільних пристроїв
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 60) {
+                if (diff > 0) nextSlide();
+                else prevSlide();
+            }
+        }, { passive: true });
+
+        // Відкриття/закриття меню змісту
+        function openTOC() {
+            tocOverlay.classList.remove('hidden');
+            setTimeout(() => tocOverlay.classList.remove('opacity-0'), 10);
+            tocDrawer.classList.add('open');
+        }
+
+        function closeTOC() {
+            tocDrawer.classList.remove('open');
+            tocOverlay.classList.add('opacity-0');
+            setTimeout(() => tocOverlay.classList.add('hidden'), 300);
+        }
+
+        tocToggleBtn.addEventListener('click', openTOC);
+        tocCloseBtn.addEventListener('click', closeTOC);
+        tocOverlay.addEventListener('click', closeTOC);
+
+        // Повноекранний режим (Fullscreen API)
+        function toggleFullscreen() {
+            try {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen();
+                } else {
+                    document.exitFullscreen();
+                }
+            } catch (err) {
+                console.warn('Fullscreen не підтримується:', err);
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            if (document.fullscreenElement) {
+                fullscreenIcon.className = 'fa-solid fa-compress';
+            } else {
+                fullscreenIcon.className = 'fa-solid fa-expand';
+            }
+        });
+
+        fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+        /* =========================================================
+           АНІМОВАНИЙ ФОН: ЗОЛОТІ ПИЛИНКИ В СТИЛІ КІНЕМАТОГРАФУ
+           ========================================================= */
+        const canvas = document.getElementById('dustCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createParticles() {
+            particles = [];
+            const count = Math.min(Math.floor(window.innerWidth / 28), 55);
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.8 + 0.5,
+                    speedX: (Math.random() - 0.5) * 0.25,
+                    speedY: -Math.random() * 0.35 - 0.1,
+                    opacity: Math.random() * 0.45 + 0.1
+                });
+            }
+        }
+
+        function animateDust() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p) => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+
+                if (p.y < -10) {
+                    p.y = canvas.height + 10;
+                    p.x = Math.random() * canvas.width;
+                }
+                if (p.x < -10) p.x = canvas.width + 10;
+                if (p.x > canvas.width + 10) p.x = -10;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(251, 191, 36, ${p.opacity})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(animateDust);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createParticles();
+        });
+
+        // Запуск після завантаження сторінки
+        window.onload = function () {
+            initUI();
+            resizeCanvas();
+            createParticles();
+            animateDust();
+        };
+    </script>
+</body>
+</html>
